@@ -1,59 +1,32 @@
-# StorageServiceFe
+# Simple Storage — Frontend Web Application (Angular + Vercel)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.29.
+Giao diện người dùng cho nền tảng lưu trữ và chia sẻ tệp tin đám mây **Simple Storage**, xây dựng bằng **Angular 21**, **Tailwind CSS** và phát hành qua **Vercel** kết nối tới Backend **NestJS + AWS EC2 + Amazon S3**.
 
-## Development server
+- **Website đang hoạt động:** https://simple-storage-nu.vercel.app/
+- **Kho mã nguồn Backend:** https://github.com/vuluongvu/simple-storage-file
 
-To start a local development server, run:
+> [!TIP]
+> **Xem Hướng dẫn Cài đặt & Triển khai đầy đủ từ A–Z (Local + AWS EC2/S3 + Vercel) kèm 18 ảnh minh họa từng bước tại:** [**`DEPLOYMENT_TUTORIAL.md`**](https://github.com/vuluongvu/simple-storage-file/blob/master/docs/DEPLOYMENT_TUTORIAL.md)
 
-```bash
-ng serve
-```
+---
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 1. Cài đặt & Chạy trên Máy Cá nhân (Local)
 
 ```bash
-ng generate component component-name
+git clone https://github.com/vuluongvu/simple-storage-file-fe.git
+cd simple-storage-file-fe
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Mở trình duyệt tại `http://localhost:4200/` (chỉnh địa chỉ API trong [`src/environments/environment.ts`](./src/environments/environment.ts)).
 
-```bash
-ng generate --help
-```
+## 2. Cấu hình Kết nối Backend & Deploy lên Vercel
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **Production API URL:** [`src/environments/environment.prod.ts`](./src/environments/environment.prod.ts) dùng đường dẫn tương đối `/api`.
+- **HTTPS Reverse Proxy:** [`vercel.json`](./vercel.json) điều hướng mọi request `/api/*` qua Serverless Function [`api/index.js`](./api/index.js) (`bodyParser: false`) tới cổng `3000` của máy chủ AWS EC2 để tránh lỗi *Mixed Content* và hỗ trợ stream tải tệp lên tới 50 MB.
+- **Lệnh kiểm tra build Production:**
+  ```bash
+  npm run build
+  ```
+  *(Đầu ra nằm tại `dist/storage-service-fe/browser`; khi `git push origin main`, Vercel tự động build và cập nhật).*
