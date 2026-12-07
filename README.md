@@ -6,7 +6,7 @@ Giao diện người dùng cho nền tảng lưu trữ và chia sẻ tệp tin �
 - **Kho mã nguồn Backend:** https://github.com/vuluongvu/simple-storage-file
 
 > [!TIP]
-> **Xem Hướng dẫn Cài đặt & Triển khai đầy đủ từ A–Z (Local + AWS EC2/S3 + Vercel) kèm 18 ảnh minh họa từng bước tại:** [**`DEPLOYMENT_TUTORIAL.md`**](https://github.com/vuluongvu/simple-storage-file/blob/master/docs/DEPLOYMENT_TUTORIAL.md)
+> **Xem Hướng dẫn Cài đặt & Triển khai đầy đủ từ A–Z (Local + AWS EC2/S3 + Vercel) kèm 18 ảnh minh họa từng bước tại:** [**`Simple Storage README`**](https://github.com/vuluongvu/simple-storage-file#readme)
 
 ---
 
